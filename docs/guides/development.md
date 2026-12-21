@@ -18,6 +18,7 @@
 | `pnpm format`           | Formata código e documentos com Prettier                   |
 | `pnpm format:check`     | Confere a formatação                                       |
 | `pnpm typecheck`        | Confere os tipos                                           |
+| `pnpm icons:generate`   | Gera os componentes de ícone a partir dos SVGs             |
 | `pnpm test`             | Testes de unidade                                          |
 | `pnpm test:e2e`         | Testes de ponta a ponta nos oito tamanhos de tela          |
 | `pnpm test:performance` | Lighthouse no celular e no desktop, depois de `pnpm build` |
