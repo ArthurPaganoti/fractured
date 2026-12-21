@@ -4,6 +4,7 @@ import { MotionProvider } from "@/animation/MotionProvider";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Navigation } from "@/components/ui/Navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { siteUrl } from "@/lib/site";
 import "@/styles/globals.css";
 import { themeScript } from "@/theme/theme-manager";
 import { SceneLoader } from "@/webgl/SceneLoader";
@@ -29,10 +30,22 @@ const navigationItems = [
   { label: "Contato", href: "/#contact" },
 ];
 
+const description =
+  "Portfólio de Arthur Paganoti, desenvolvedor backend com Java, Spring Boot e microsserviços.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Arthur Paganoti · Fractured",
-  description:
-    "Portfólio de Arthur Paganoti, desenvolvedor backend com Java, Spring Boot e microsserviços.",
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: "Arthur Paganoti",
+    title: "Arthur Paganoti · Desenvolvedor Backend",
+    description,
+  },
 };
 
 export const viewport: Viewport = {

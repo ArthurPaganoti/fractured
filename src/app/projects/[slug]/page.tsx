@@ -25,6 +25,7 @@ export async function generateMetadata({
   return {
     title: `${project.metadata.title} · Fractured`,
     description: project.metadata.summary,
+    alternates: { canonical: `/projects/${slug}` },
   };
 }
 
