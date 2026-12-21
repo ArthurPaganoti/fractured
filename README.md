@@ -290,14 +290,15 @@ Adicionar um projeto é criar um arquivo em `src/content/projects`; a página de
 
 ## Qualidade
 
-| Camada         | Ferramenta               | Cobre                                                                           |
-| -------------- | ------------------------ | ------------------------------------------------------------------------------- |
-| Unidade        | Vitest                   | `StoryController`, qualidade adaptativa, níveis de movimento, conteúdo e ícones |
-| Componente     | Vitest e Testing Library | Seções e componentes de UI                                                      |
-| Ponta a ponta  | Playwright               | Navegação, história, movimento, WebGL, projetos e teclado                       |
-| Responsividade | Playwright               | Sem rolagem horizontal, sem texto cortado e alvos de toque com 44 px            |
-| Acessibilidade | axe-core                 | Nenhuma violação séria                                                          |
-| Desempenho     | Lighthouse CI            | Performance 90 ou mais e 100 em acessibilidade, boas práticas e SEO             |
+| Camada           | Ferramenta               | Cobre                                                                                               |
+| ---------------- | ------------------------ | --------------------------------------------------------------------------------------------------- |
+| Unidade          | Vitest                   | `StoryController`, qualidade adaptativa, níveis de movimento, conteúdo e ícones                     |
+| Componente       | Vitest e Testing Library | Seções e componentes de UI                                                                          |
+| Ponta a ponta    | Playwright               | Navegação, história, movimento, WebGL, projetos e teclado                                           |
+| Regressão visual | Playwright               | Os cinco capítulos nos níveis `full`, `lite` e `reduced` e no tema escuro, em três tamanhos de tela |
+| Responsividade   | Playwright               | Sem rolagem horizontal, sem texto cortado e alvos de toque com 44 px                                |
+| Acessibilidade   | axe-core                 | Nenhuma violação séria                                                                              |
+| Desempenho       | Lighthouse CI            | Performance 90 ou mais e 100 em acessibilidade, boas práticas e SEO                                 |
 
 Os testes de ponta a ponta rodam em oito tamanhos de tela, de um celular de 360 px a um monitor
 ultralargo de 3440 px. O mesmo pipeline roda nos hooks de Git e no GitHub Actions.

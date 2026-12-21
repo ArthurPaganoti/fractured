@@ -6,7 +6,7 @@
 | Componente       | Vitest e Testing Library | Componentes de UI e estados de acessibilidade                                                               |
 | Conteúdo         | Vitest e Zod             | Todo MDX contra o schema                                                                                    |
 | Ponta a ponta    | Playwright               | Navegação, capítulos, projetos, contato e teclado                                                           |
-| Regressão visual | Playwright               | Cada capítulo nos níveis `full`, `lite` e `reduced`, em todos os tamanhos de tela                           |
+| Regressão visual | Playwright               | Cada capítulo nos níveis `full`, `lite` e `reduced` e no tema escuro, em três tamanhos de tela              |
 | Responsividade   | Playwright               | Sem rolagem horizontal, sem texto cortado e alvos de toque com 44 px                                        |
 | Acessibilidade   | axe-core                 | Nenhuma violação séria                                                                                      |
 | Desempenho       | Lighthouse CI            | Metas de [desempenho](performance.md) no perfil móvel e no desktop                                          |
@@ -21,6 +21,8 @@
 | `tests`        | `vitest.config.ts` e `playwright.config.ts`  |
 
 O Vitest compila MDX com `@mdx-js/rollup`, e as seções assíncronas são testadas aguardando o componente antes de renderizar.
+
+A regressão visual roda no celular pequeno, no tablet e no Full HD, com o canvas WebGL escondido, porque o grão de papel muda a cada quadro. Depois de uma mudança visual intencional, os snapshots são gerados de novo com `pnpm test:e2e visual --update-snapshots`.
 
 Responsividade e acessibilidade rodam na home e em cada página de projeto, listadas em `tests/e2e/pages.ts`.
 

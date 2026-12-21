@@ -16,16 +16,10 @@ fractured/
 │  ├─ adr/
 │  ├─ guides/
 │  └─ screenshots/
-├─ public/
-│  ├─ fonts/
-│  ├─ images/
-│  ├─ textures/
-│  └─ audio/
 ├─ tests/
 │  ├─ unit/
 │  ├─ e2e/
-│  ├─ visual/
-│  └─ fixtures/
+│  └─ visual/
 └─ src/
    ├─ app/
    │  └─ projects/[slug]/
