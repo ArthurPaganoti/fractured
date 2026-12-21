@@ -4,13 +4,13 @@ Todo o conteúdo fica em `src/content` como MDX. Cada arquivo exporta `metadata`
 
 ## Tipos
 
-| Tipo                 | Onde fica                | Campos principais                                                   |
-| -------------------- | ------------------------ | ------------------------------------------------------------------- |
-| Perfil               | `profile.mdx`            | nome, título, local, contato, formação, certificações, idiomas      |
-| Experiência          | `experiences/<slug>.mdx` | empresa, local, modalidade, cargos com período e conquistas, stacks |
-| Projeto              | `projects/<slug>.mdx`    | título, slug, resumo, stacks, links com rótulo, capa, data, ordem   |
-| Stack                | `stacks/<ícone>.mdx`     | nome, ícone, categoria                                              |
-| Capítulo, na etapa 6 | `chapters/<id>.mdx`      | id, título, legendas, efeito                                        |
+| Tipo        | Onde fica                | Campos principais                                                   |
+| ----------- | ------------------------ | ------------------------------------------------------------------- |
+| Perfil      | `profile.mdx`            | nome, título, local, contato, formação, certificações, idiomas      |
+| Experiência | `experiences/<slug>.mdx` | empresa, local, modalidade, cargos com período e conquistas, stacks |
+| Projeto     | `projects/<slug>.mdx`    | título, slug, resumo, stacks, links com rótulo, capa, data, ordem   |
+| Stack       | `stacks/<ícone>.mdx`     | nome, ícone, categoria                                              |
+| Capítulo    | `chapters/<slug>.mdx`    | título, local, período, ordem, cena e até três legendas             |
 
 O corpo do MDX é o texto exibido: resumo do perfil e descrição do projeto. Cada experiência é uma empresa, com os cargos do mais recente ao mais antigo, como no LinkedIn.
 
@@ -26,7 +26,7 @@ flowchart LR
 
 ## Regras
 
-- Adicionar um projeto, experiência ou stack é criar um arquivo MDX.
+- Adicionar um projeto, experiência, stack ou capítulo é criar um arquivo MDX.
 - Se faltar um campo obrigatório ou um ícone não existir no registro, o build falha.
 - O nome do arquivo de um projeto é o seu slug, e o de uma stack é o nome do ícone; os testes de conteúdo garantem isso.
 - Uma página de projeto carrega só o seu arquivo, sem listar a pasta durante a requisição.

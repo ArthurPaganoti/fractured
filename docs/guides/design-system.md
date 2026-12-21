@@ -31,7 +31,7 @@ As duas são carregadas com `next/font`, sem requisição externa em produção.
 | `heading` | 28 px  | 56 px  |
 | `display` | 48 px  | 144 px |
 
-O token `panel-title` usa `cqi` e a maior palavra do título, definida pelo `PanelTitle`, para caber no quadro em qualquer tela.
+O token `chapter` limita o título do capítulo à largura da coluna. O token `panel-title` usa `cqi` e a maior palavra do título, definida pelo `PanelTitle`, para caber no quadro em qualquer tela.
 
 ## Espaçamento e largura
 

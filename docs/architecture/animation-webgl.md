@@ -22,7 +22,17 @@ Elementos que já estão na tela quando as animações carregam não são escond
 
 ## Capítulos
 
-Cada capítulo declara seu intervalo de rolagem, sua timeline e o efeito WebGL desejado. O `StoryController` registra os capítulos e decide qual está ativo.
+A história fica em `src/features/story`. Cada capítulo vem de um MDX em `src/content/chapters` e tem uma cena desenhada em SVG, com camadas `back`, `middle` e `front` e peças marcadas com `data-piece`.
+
+| Nível             | Comportamento                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `full`            | Capítulo preso na tela; título letra por letra, peças, parallax por camada, legendas uma a uma e tinta entre capítulos |
+| `full` sem altura | Se algum capítulo não cabe na altura da tela, como no celular em paisagem, a história usa o comportamento do `lite`    |
+| `lite`            | Sem prender; título, peças e legendas entram uma vez ao aparecer                                                       |
+| `reduced`         | Só um fade curto                                                                                                       |
+| `static`          | Texto e cenas visíveis                                                                                                 |
+
+O `StoryController` registra os capítulos, guarda o capítulo atual no store para o anúncio com `aria-live` e comanda a dissolução em tinta: ela cobre a tela no fim de um capítulo e some até o próximo ficar preso.
 
 ## WebGL
 
