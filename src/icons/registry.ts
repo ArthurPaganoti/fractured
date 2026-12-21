@@ -8,12 +8,15 @@ import GitIcon from "@/icons/generated/GitIcon";
 import GithubIcon from "@/icons/generated/GithubIcon";
 import GrafanaIcon from "@/icons/generated/GrafanaIcon";
 import JavaIcon from "@/icons/generated/JavaIcon";
+import KafkaIcon from "@/icons/generated/KafkaIcon";
 import KubernetesIcon from "@/icons/generated/KubernetesIcon";
 import LinkedinIcon from "@/icons/generated/LinkedinIcon";
 import LinuxIcon from "@/icons/generated/LinuxIcon";
+import MailIcon from "@/icons/generated/MailIcon";
 import MikrotikIcon from "@/icons/generated/MikrotikIcon";
 import MinioIcon from "@/icons/generated/MinioIcon";
 import MongodbIcon from "@/icons/generated/MongodbIcon";
+import NestjsIcon from "@/icons/generated/NestjsIcon";
 import NextJsIcon from "@/icons/generated/NextJsIcon";
 import PostgresqlIcon from "@/icons/generated/PostgresqlIcon";
 import PydanticIcon from "@/icons/generated/PydanticIcon";
@@ -21,6 +24,7 @@ import PythonIcon from "@/icons/generated/PythonIcon";
 import RabbitmqIcon from "@/icons/generated/RabbitmqIcon";
 import ReactIcon from "@/icons/generated/ReactIcon";
 import RedisIcon from "@/icons/generated/RedisIcon";
+import RustIcon from "@/icons/generated/RustIcon";
 import SpringBootIcon from "@/icons/generated/SpringBootIcon";
 import SpringIcon from "@/icons/generated/SpringIcon";
 import TailwindCssIcon from "@/icons/generated/TailwindCssIcon";
@@ -72,6 +76,13 @@ export const iconRegistry = {
     color: "#6DB33F",
     link: "https://spring.io",
   },
+  rust: {
+    title: "Rust",
+    component: RustIcon,
+    category: "backend",
+    color: "#000000",
+    link: "https://www.rust-lang.org",
+  },
   "spring-boot": {
     title: "Spring Boot",
     component: SpringBootIcon,
@@ -86,6 +97,13 @@ export const iconRegistry = {
     color: "#009688",
     link: "https://fastapi.tiangolo.com",
   },
+  nestjs: {
+    title: "NestJS",
+    component: NestjsIcon,
+    category: "backend",
+    color: "#E0234E",
+    link: "https://nestjs.com",
+  },
   pydantic: {
     title: "Pydantic",
     component: PydanticIcon,
@@ -99,6 +117,13 @@ export const iconRegistry = {
     category: "messaging",
     color: "#FF6600",
     link: "https://www.rabbitmq.com",
+  },
+  kafka: {
+    title: "Apache Kafka",
+    component: KafkaIcon,
+    category: "messaging",
+    color: "#231F20",
+    link: "https://kafka.apache.org",
   },
   celery: {
     title: "Celery",
@@ -246,6 +271,13 @@ export const iconRegistry = {
     category: "messaging",
     color: "#FF4F8B",
     link: "https://aws.amazon.com/sqs",
+  },
+  mail: {
+    title: "E-mail",
+    component: MailIcon,
+    category: "social",
+    color: "#C0221E",
+    link: "https://www.ietf.org/rfc/rfc5322.txt",
   },
   linkedin: {
     title: "LinkedIn",
