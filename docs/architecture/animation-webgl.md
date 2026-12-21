@@ -4,15 +4,21 @@
 
 Lenis faz a rolagem suave e alimenta o ScrollTrigger. O ScrollTrigger grava progresso e capítulo atual no store. Veja o [fluxo de dados](diagrams/data-flow.md).
 
+## Carregamento
+
+GSAP, ScrollTrigger e Lenis só são baixados na primeira interação do visitante: rolagem, toque, clique ou tecla. Até lá a página fica estática e o JavaScript inicial não muda. Lenis só entra no nível `full`.
+
 ## Animações do DOM
 
-Presets reutilizáveis em `src/animation`:
+Presets reutilizáveis em `src/animation`, aplicados pelo `MotionProvider` aos elementos marcados com `data-animate`:
 
-| Preset       | Uso                           |
-| ------------ | ----------------------------- |
-| `revealText` | Entrada de títulos e legendas |
-| `panelIn`    | Entrada de quadros            |
-| `inkWipe`    | Transição entre capítulos     |
+| Preset       | Marca                  | Uso                           |
+| ------------ | ---------------------- | ----------------------------- |
+| `revealText` | `data-animate="text"`  | Entrada de títulos e legendas |
+| `panelIn`    | `data-animate="panel"` | Entrada de quadros            |
+| `inkWipe`    | Etapa 6                | Transição entre capítulos     |
+
+Elementos que já estão na tela quando as animações carregam não são escondidos, para não piorar LCP nem CLS. A intensidade muda com o nível: `full` usa deslocamento e leve rotação, `lite` só um deslocamento curto e `reduced` só um fade curto.
 
 ## Capítulos
 

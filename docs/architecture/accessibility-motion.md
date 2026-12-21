@@ -9,7 +9,9 @@
 | `reduced` | `prefers-reduced-motion` ou botão do site                                             | Sem rolagem suave e sem parallax, só fades curtos |
 | `static`  | Sem JavaScript                                                                        | HTML legível e navegável                          |
 
-O nível é detectado ao iniciar e pode ser trocado pelo visitante a qualquer momento.
+O `MotionManager` detecta o nível ao iniciar e grava no store. O botão "Menos movimento" troca o nível a qualquer momento, e a escolha fica salva no navegador. Quando o sistema pede menos movimento, o botão já começa marcado, e desmarcá-lo libera o nível `lite`.
+
+A queda contínua de FPS passa a contar na etapa 5, junto com o monitor de quadros do WebGL.
 
 ## Regras
 
