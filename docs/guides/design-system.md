@@ -31,7 +31,7 @@ As duas são carregadas com `next/font`, sem requisição externa em produção.
 | `heading` | 28 px  | 56 px  |
 | `display` | 48 px  | 144 px |
 
-O token `panel-title` usa `cqi` e acompanha a largura do quadro, sem estourar em telas pequenas.
+O token `panel-title` usa `cqi` e a maior palavra do título, definida pelo `PanelTitle`, para caber no quadro em qualquer tela.
 
 ## Espaçamento e largura
 
@@ -59,12 +59,15 @@ A utilidade `safe-gutter` aplica o espaçamento `gutter` ou a área segura do ap
 
 ## Componentes
 
-| Componente               | Papel                                           |
-| ------------------------ | ----------------------------------------------- |
-| `Panel`                  | Quadro de HQ com borda grossa e sombra sólida   |
-| `Caption`                | Legenda de narração em caixa alta               |
-| `Navigation`             | Menu com alvos de toque de no mínimo 44 px      |
-| `Panel` com `@container` | Filhos se ajustam à largura do quadro           |
-| `Icon`                   | Ícone da [biblioteca](../architecture/icons.md) |
+| Componente               | Papel                                            |
+| ------------------------ | ------------------------------------------------ |
+| `Panel`                  | Quadro de HQ com borda grossa e sombra sólida    |
+| `Caption`                | Legenda de narração em caixa alta                |
+| `Navigation`             | Menu com alvos de toque de no mínimo 44 px       |
+| `Panel` com `@container` | Filhos se ajustam à largura do quadro            |
+| `PanelTitle`             | Título principal dimensionado pela maior palavra |
+| `SectionHeading`         | Legenda e título de cada seção                   |
+| `StackList`              | Lista de tecnologias com ícone                   |
+| `Icon`                   | Ícone da [biblioteca](../architecture/icons.md)  |
 
 As faixas de tela estão em [responsividade](../architecture/responsive.md).

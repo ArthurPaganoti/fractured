@@ -8,7 +8,9 @@ flowchart LR
   SVGR --> Generated[src/icons/generated]
   Generated --> Registry[registry.ts]
   Registry --> Icon[Icon.tsx]
-  Icon --> Stack[features/stack]
+  Icon --> Features[src/features]
+  Icon --> StackList[StackList]
+  Icon --> ProjectPage[projects/slug]
 ```
 
 ## Regras

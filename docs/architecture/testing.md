@@ -20,6 +20,10 @@
 | `tests/visual` | Snapshots da regressão visual                |
 | `tests`        | `vitest.config.ts` e `playwright.config.ts`  |
 
+O Vitest compila MDX com `@mdx-js/rollup`, e as seções assíncronas são testadas aguardando o componente antes de renderizar.
+
+Responsividade e acessibilidade rodam na home e em cada página de projeto, listadas em `tests/e2e/pages.ts`.
+
 Os testes de ponta a ponta rodam com um navegador por vez, o que evita quedas do Chromium em máquinas com muitos navegadores abertos ao mesmo tempo.
 
 ## Tamanhos de tela

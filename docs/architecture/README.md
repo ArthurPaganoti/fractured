@@ -10,7 +10,7 @@ Fractured é um portfólio pessoal com narrativa por rolagem e estética de HQ e
 | [Animação e WebGL](animation-webgl.md)                | Rolagem, GSAP e o canvas único                             |
 | [Renderização eficiente](rendering.md)                | Como o WebGL fica leve em qualquer dispositivo             |
 | [Ícones](icons.md)                                    | Biblioteca de ícones das stacks                            |
-| [Conteúdo](content.md)                                | Projetos, stacks e capítulos em MDX                        |
+| [Conteúdo](content.md)                                | Perfil, experiências, projetos e stacks em MDX             |
 | [Responsividade](responsive.md)                       | Celular, tablet, notebook e monitores de todos os tamanhos |
 | [Acessibilidade e movimento](accessibility-motion.md) | Níveis de qualidade e movimento reduzido                   |
 | [Desempenho](performance.md)                          | Metas e táticas                                            |

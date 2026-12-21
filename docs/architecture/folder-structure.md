@@ -33,6 +33,8 @@ fractured/
    │  ├─ intro/
    │  ├─ story/
    │  │  └─ chapters/
+   │  ├─ experience/
+   │  ├─ education/
    │  ├─ stack/
    │  ├─ projects/
    │  └─ contact/
@@ -46,26 +48,32 @@ fractured/
    │  ├─ effects/
    │  └─ shaders/
    ├─ content/
+   │  ├─ experiences/
+   │  ├─ projects/
+   │  └─ stacks/
    ├─ lib/
+   │  └─ content/
    ├─ store/
-   └─ styles/
+   ├─ styles/
+   └─ mdx-components.tsx
 ```
 
-| Pasta               | Responsabilidade                                         |
-| ------------------- | -------------------------------------------------------- |
-| `src/app`           | Rotas e layouts                                          |
-| `src/features`      | Seções independentes do site                             |
-| `src/components/ui` | Componentes visuais reutilizáveis                        |
-| `src/icons`         | Biblioteca de ícones                                     |
-| `src/animation`     | Rolagem e presets de animação                            |
-| `src/webgl`         | Canvas, efeitos e shaders                                |
-| `src/content`       | Textos, projetos e stacks em MDX                         |
-| `src/lib`           | Utilitários e leitura de conteúdo                        |
-| `src/store`         | Estado global                                            |
-| `src/styles`        | Estilos globais, tokens e faixas de tela                 |
-| `infra`             | Ambientes, hooks, regras de commit, orçamentos e scripts |
-| `tests`             | Todos os testes e suas configurações                     |
-| `docs`              | Documentação                                             |
+| Pasta                    | Responsabilidade                                         |
+| ------------------------ | -------------------------------------------------------- |
+| `src/app`                | Rotas e layouts                                          |
+| `src/features`           | Seções independentes do site                             |
+| `src/components/ui`      | Componentes visuais reutilizáveis                        |
+| `src/icons`              | Biblioteca de ícones                                     |
+| `src/animation`          | Rolagem e presets de animação                            |
+| `src/webgl`              | Canvas, efeitos e shaders                                |
+| `src/content`            | Perfil, experiências, projetos e stacks em MDX           |
+| `src/lib`                | Utilitários e leitura de conteúdo                        |
+| `src/store`              | Estado global                                            |
+| `src/styles`             | Estilos globais, tokens e faixas de tela                 |
+| `src/mdx-components.tsx` | Estilos dos elementos do MDX, exigido pelo `@next/mdx`   |
+| `infra`                  | Ambientes, hooks, regras de commit, orçamentos e scripts |
+| `tests`                  | Todos os testes e suas configurações                     |
+| `docs`                   | Documentação                                             |
 
 ## Raiz
 
