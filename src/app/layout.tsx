@@ -20,6 +20,7 @@ const archivo = Archivo({
 });
 
 const navigationItems = [
+  { label: "História", href: "/#story" },
   { label: "Experiência", href: "/#experience" },
   { label: "Projetos", href: "/#projects" },
   { label: "Stacks", href: "/#stack" },

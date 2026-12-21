@@ -6,6 +6,7 @@ import { ExperienceSection } from "@/features/experience/ExperienceSection";
 import { IntroSection } from "@/features/intro/IntroSection";
 import { ProjectsSection } from "@/features/projects/ProjectsSection";
 import { StackSection } from "@/features/stack/StackSection";
+import { StorySection } from "@/features/story/StorySection";
 import { listSlugs } from "@/lib/content/loader";
 
 vi.mock("next/cache", () => ({ cacheLife: vi.fn() }));
@@ -15,6 +16,17 @@ describe("IntroSection", () => {
     render(await IntroSection());
     expect(screen.getByRole("heading", { level: 1, name: "Arthur Paganoti" })).toBeDefined();
     expect(screen.getByText(/gosto de entender os problemas a fundo/)).toBeDefined();
+  });
+});
+
+describe("StorySection", () => {
+  it("tells the chapters in order with a scene for each one", async () => {
+    render(await StorySection());
+    for (const title of ["Origem", "Sinal", "Servidor", "Escudo", "Fluxo"]) {
+      expect(screen.getByRole("heading", { level: 3, name: title })).toBeDefined();
+    }
+    expect(screen.getAllByRole("img")).toHaveLength(5);
+    expect(screen.getByText("Hoje: microsserviços em Java, Spring Boot e Kafka.")).toBeDefined();
   });
 });
 
