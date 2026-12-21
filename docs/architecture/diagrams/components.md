@@ -1,29 +1,63 @@
 # Componentes
 
+Árvore real a partir de `RootLayout`, da página inicial e da página de projeto.
+
 ```mermaid
 flowchart TB
-  Layout[Layout] --> Providers[MotionProvider e ScrollProvider]
-  Layout --> Scene[Scene]
-  Layout --> Navigation[Navigation]
-  Layout --> Page[Page]
-  Layout --> ProjectPage[ProjectPage]
-  ProjectPage --> Content
-  Page --> Intro[Intro]
-  Page --> Story[Story]
-  Story --> Chapters[Chapters]
-  Chapters --> Panel[Panel]
-  Chapters --> Caption[Caption]
-  Page --> Stack[Stack]
-  Stack --> Icon[Icon]
-  Icon --> Registry[IconRegistry]
-  Stack --> Content[ContentLoader]
-  Page --> Projects[Projects]
-  Projects --> Content
-  Page --> Experience[Experience]
-  Experience --> Content
-  Page --> Education[Education]
-  Education --> Content
-  Page --> Contact[Contact]
-  Contact --> Content
-  Intro --> Content
+  Layout[RootLayout] --> Header[header]
+  Header --> Navigation
+  Header --> MotionToggle
+  Header --> ThemeToggle
+  Layout --> Children{{children}}
+  Layout --> MotionProvider
+  Layout --> SceneLoader
+  SceneLoader -.->|import dinâmico| WebglScene[Scene]
+  WebglScene --> Canvas
+  Canvas --> PaperGrain
+  Canvas --> InkDissolve
+  Canvas --> RenderLoop
+  Children --> HomePage
+  Children --> ProjectPage
+  HomePage --> IntroSection
+  HomePage --> StorySection
+  HomePage --> ExperienceSection
+  HomePage --> ProjectsSection
+  HomePage --> StackSection
+  HomePage --> EducationSection
+  HomePage --> ContactSection
+  StorySection --> StoryAnnouncer
+  StorySection --> StoryChapter
+  StoryChapter --> SceneMap[scenes]
+  SceneMap --> OriginScene
+  SceneMap --> SignalScene
+  SceneMap --> ServerScene
+  SceneMap --> ShieldScene
+  SceneMap --> StreamScene
+  OriginScene --> SceneArt
+  SignalScene --> SceneArt
+  ServerScene --> SceneArt
+  ShieldScene --> SceneArt
+  StreamScene --> SceneArt
+  ProjectsSection -.->|Ver projeto| ProjectPage
+  subgraph ui [components/ui e icons]
+    Panel
+    PanelTitle
+    SectionHeading
+    Caption
+    StackList
+    Icon
+  end
+  IntroSection --> Panel
+  IntroSection --> PanelTitle
+  StoryChapter --> Caption
+  StorySection --> SectionHeading
+  ExperienceSection --> StackList
+  ProjectsSection --> StackList
+  StackSection --> Icon
+  ContactSection --> Icon
+  ProjectPage --> Panel
+  ProjectPage --> PanelTitle
+  ProjectPage --> StackList
+  SectionHeading --> Caption
+  StackList --> Icon
 ```

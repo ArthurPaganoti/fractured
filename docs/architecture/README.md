@@ -21,10 +21,10 @@ Fractured é um portfólio pessoal com narrativa por rolagem e estética de HQ e
 
 ## Diagramas
 
-| Diagrama                                                | Mostra                              |
-| ------------------------------------------------------- | ----------------------------------- |
-| [Casos de uso](diagrams/use-cases.md)                   | O que cada ator faz no site         |
-| [Fluxo de dados](diagrams/data-flow.md)                 | Da rolagem até o DOM e o WebGL      |
-| [Componentes](diagrams/components.md)                   | Como as partes se compõem           |
-| [Sequência de inicialização](diagrams/sequence-boot.md) | Do primeiro acesso ao canvas pronto |
-| [Classes](diagrams/classes.md)                          | Módulos centrais e suas relações    |
+| Diagrama                                                | Mostra                               |
+| ------------------------------------------------------- | ------------------------------------ |
+| [Casos de uso](diagrams/use-cases.md)                   | O que cada ator faz no site          |
+| [Fluxo de dados](diagrams/data-flow.md)                 | Da rolagem e do tema até os uniforms |
+| [Componentes](diagrams/components.md)                   | Árvore real de componentes           |
+| [Sequência de inicialização](diagrams/sequence-boot.md) | Do primeiro acesso ao canvas pronto  |
+| [Classes](diagrams/classes.md)                          | Classes, stores e loader de conteúdo |
