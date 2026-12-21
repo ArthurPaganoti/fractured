@@ -4,31 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { motionManager } from "@/animation/motion-manager";
 import { isPresetName, presets } from "@/animation/presets";
+import { waitForInteraction } from "@/lib/browser-readiness";
 import { selectQuality, useMotionStore } from "@/store/motion-store";
 import "lenis/dist/lenis.css";
 
-const interactionEvents = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
-
-let hasInteracted = false;
-
 function isOutsideViewport(element: Element) {
   return element.getBoundingClientRect().top > window.innerHeight;
-}
-
-function waitForInteraction(signal: AbortSignal) {
-  return new Promise<void>((resolve) => {
-    if (hasInteracted) {
-      resolve();
-      return;
-    }
-    const handleInteraction = () => {
-      hasInteracted = true;
-      resolve();
-    };
-    for (const eventName of interactionEvents) {
-      window.addEventListener(eventName, handleInteraction, { once: true, passive: true, signal });
-    }
-  });
 }
 
 export function MotionProvider() {
