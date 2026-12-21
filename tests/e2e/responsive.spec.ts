@@ -30,6 +30,19 @@ test.describe("responsive layout", () => {
     expect(overflowingElements).toEqual([]);
   });
 
+  test("keeps every text element inside its own box", async ({ page }) => {
+    await page.goto("/");
+
+    const overflowingElements = await page.evaluate(() => {
+      const textElements = [...document.querySelectorAll("h1, h2, h3, h4, p, a, button")];
+      return textElements
+        .filter((element) => element.scrollWidth > element.clientWidth)
+        .map((element) => element.outerHTML);
+    });
+
+    expect(overflowingElements).toEqual([]);
+  });
+
   test("gives touch targets the minimum size", async ({ page }, testInfo) => {
     test.skip(!testInfo.project.use.hasTouch, "Only touch devices");
     await page.goto("/");
