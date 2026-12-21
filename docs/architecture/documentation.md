@@ -21,16 +21,7 @@ docs/
 
 Cada ADR segue: contexto, decisão, alternativas, consequências e status.
 
-| Número | Decisão                                         |
-| ------ | ----------------------------------------------- |
-| 0001   | Next.js com App Router                          |
-| 0002   | Canvas WebGL único                              |
-| 0003   | Lenis com GSAP para rolagem                     |
-| 0004   | Conteúdo em MDX                                 |
-| 0005   | Níveis de movimento                             |
-| 0006   | Biblioteca de ícones                            |
-| 0007   | Celular primeiro com tipografia fluida          |
-| 0008   | Renderização sob demanda e qualidade adaptativa |
+A lista com os links está no [índice das ADRs](../adr/README.md), da 0001, Next.js com App Router, à 0009, tema claro e escuro.
 
 ## Regras de escrita
 

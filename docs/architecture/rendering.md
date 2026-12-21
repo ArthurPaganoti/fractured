@@ -4,14 +4,14 @@ O objetivo é que o site seja leve em qualquer dispositivo: sem aquecer o comput
 
 ## Decisões
 
-| Decisão                          | Como funciona                                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Renderizar só quando algo muda   | O canvas usa `frameloop="demand"` e só desenha quando a rolagem ou uma animação pede um quadro          |
-| Pausar quando não está visível   | Com a aba escondida ou o canvas fora da tela, o loop para por completo                                  |
-| Qualidade adaptativa             | Se a taxa de quadros cair, a resolução e os efeitos baixam sozinhos; se sobrar folga, sobem de novo     |
-| WebGL depois da primeira pintura | O HTML aparece primeiro; o WebGL carrega em segundo plano quando o navegador está ocioso                |
-| Memória por capítulo             | Texturas comprimidas em KTX2; cada capítulo libera geometrias e texturas ao sair de cena                |
-| Economia de bateria e de dados   | Quando o navegador informa bateria baixa fora da tomada ou `Save-Data` ativo, o site usa o nível `lite` |
+| Decisão                          | Como funciona                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Renderizar só quando algo muda   | O canvas usa `frameloop="never"` e desenha no tick do GSAP, só quando a rolagem, o store ou o tamanho mudam |
+| Pausar quando não está visível   | Com a aba escondida ou o canvas fora da tela, o loop para por completo                                      |
+| Qualidade adaptativa             | Se a taxa de quadros cair, a resolução e os efeitos baixam sozinhos; se sobrar folga, sobem de novo         |
+| WebGL depois da primeira pintura | O HTML aparece primeiro; o WebGL carrega em segundo plano quando o navegador está ocioso                    |
+| Memória por capítulo             | Texturas comprimidas em KTX2; cada capítulo libera geometrias e texturas ao sair de cena                    |
+| Economia de bateria e de dados   | Quando o navegador informa bateria baixa fora da tomada ou `Save-Data` ativo, o site usa o nível `lite`     |
 
 ## Complementos
 

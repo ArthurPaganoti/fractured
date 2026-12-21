@@ -305,6 +305,7 @@ ultralargo de 3440 px. O mesmo pipeline roda nos hooks de Git e no GitHub Action
 | Documento                                                               | Do que trata                                   |
 | ----------------------------------------------------------------------- | ---------------------------------------------- |
 | [Arquitetura](docs/architecture/README.md)                              | Índice de todos os documentos e diagramas      |
+| [Decisões de arquitetura](docs/adr/README.md)                           | As ADRs, uma decisão por arquivo               |
 | [Animação e WebGL](docs/architecture/animation-webgl.md)                | Rolagem, capítulos e o canvas único            |
 | [Renderização eficiente](docs/architecture/rendering.md)                | Como o WebGL fica leve em qualquer aparelho    |
 | [Acessibilidade e movimento](docs/architecture/accessibility-motion.md) | Níveis de movimento e leitor de tela           |
