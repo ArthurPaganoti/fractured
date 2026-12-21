@@ -4,6 +4,7 @@ import { MotionProvider } from "@/animation/MotionProvider";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Navigation } from "@/components/ui/Navigation";
 import "@/styles/globals.css";
+import { SceneLoader } from "@/webgl/SceneLoader";
 
 const federo = Federo({
   weight: "400",
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         {children}
         <MotionProvider />
+        <SceneLoader />
       </body>
     </html>
   );
