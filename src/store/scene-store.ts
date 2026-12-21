@@ -21,7 +21,10 @@ export const useSceneStore = create<SceneState>()((set) => ({
   effect: "paperGrain",
   uniforms: { dissolveProgress: 0 },
   renderLevel: "high",
-  setEffect: (effect) => set({ effect }),
-  setUniform: (name, value) => set((state) => ({ uniforms: { ...state.uniforms, [name]: value } })),
+  setEffect: (effect) => set((state) => (state.effect === effect ? state : { effect })),
+  setUniform: (name, value) =>
+    set((state) =>
+      state.uniforms[name] === value ? state : { uniforms: { ...state.uniforms, [name]: value } },
+    ),
   setRenderLevel: (renderLevel) => set({ renderLevel }),
 }));

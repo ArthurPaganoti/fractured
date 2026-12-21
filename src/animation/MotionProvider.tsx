@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { motionManager } from "@/animation/motion-manager";
 import { isPresetName, presets } from "@/animation/presets";
+import { mountStory } from "@/animation/story";
+import { StoryController } from "@/animation/story-controller";
 import { waitForInteraction } from "@/lib/browser-readiness";
 import { selectQuality, useMotionStore } from "@/store/motion-store";
 import "lenis/dist/lenis.css";
@@ -52,6 +54,7 @@ export function MotionProvider() {
         gsap.ticker.lagSmoothing(0);
       }
 
+      const storyController = new StoryController();
       const context = gsap.context(() => {
         for (const element of document.querySelectorAll<HTMLElement>("[data-animate]")) {
           const presetName = element.dataset.animate;
@@ -59,15 +62,20 @@ export function MotionProvider() {
             presets[presetName](gsap, element, quality);
           }
         }
+        mountStory(gsap, ScrollTrigger, quality, storyController);
         ScrollTrigger.create({
           start: 0,
           end: "max",
-          onUpdate: (trigger) => useMotionStore.getState().setProgress(trigger.progress),
+          onUpdate: (trigger) => {
+            useMotionStore.getState().setProgress(trigger.progress);
+            storyController.onProgress(trigger.progress);
+          },
         });
       });
 
       cleanup = () => {
         context.revert();
+        storyController.reset();
         gsap.ticker.remove(advanceLenis);
         lenis?.destroy();
       };

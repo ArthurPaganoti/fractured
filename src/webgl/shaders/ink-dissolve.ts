@@ -10,10 +10,10 @@ varying vec2 surfacePosition;
 ${noiseFunctions}
 
 void main() {
-  vec2 point = surfacePosition * vec2(resolution.x / resolution.y, 1.0) * 4.0;
-  float noise = fractalNoise(point);
-  float threshold = dissolveProgress * 1.2 - 0.1;
-  float coverage = 1.0 - smoothstep(threshold - 0.04, threshold, noise);
+  vec2 point = surfacePosition * vec2(resolution.x / resolution.y, 1.0) * 3.0;
+  float noise = fractalNoise(point) * 0.85 + valueNoise(point * 24.0) * 0.15;
+  float threshold = dissolveProgress * 1.3 - 0.15;
+  float coverage = 1.0 - smoothstep(threshold - 0.008, threshold, noise);
   float alpha = coverage * step(0.001, dissolveProgress);
   gl_FragColor = vec4(inkColor, alpha);
 }
