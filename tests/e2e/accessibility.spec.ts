@@ -1,17 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { pagePaths } from "./pages";
 
 test.describe("accessibility", () => {
-  test("home page has no serious violations", async ({ page }) => {
-    await page.goto("/");
+  for (const pagePath of pagePaths) {
+    test(`${pagePath} has no serious violations`, async ({ page }) => {
+      await page.goto(pagePath);
 
-    const results = await new AxeBuilder({ page }).analyze();
-    const seriousViolations = results.violations.filter(
-      (violation) => violation.impact === "serious" || violation.impact === "critical",
-    );
+      const results = await new AxeBuilder({ page }).analyze();
+      const seriousViolations = results.violations.filter(
+        (violation) => violation.impact === "serious" || violation.impact === "critical",
+      );
 
-    expect(seriousViolations).toEqual([]);
-  });
+      expect(seriousViolations).toEqual([]);
+    });
+  }
 
   test("home page works with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
