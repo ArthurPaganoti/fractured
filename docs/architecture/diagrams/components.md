@@ -4,7 +4,7 @@
 flowchart TB
   Layout[Layout] --> Providers[MotionProvider e ScrollProvider]
   Layout --> Scene[Scene]
-  Layout --> Nav[Nav]
+  Layout --> Navigation[Navigation]
   Layout --> Page[Page]
   Page --> Intro[Intro]
   Page --> Story[Story]
