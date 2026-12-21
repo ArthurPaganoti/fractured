@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-11 items-center gap-2 border-3 border-ink bg-ink px-4 text-caption font-extrabold text-paper uppercase shadow-caption transition-colors hover:bg-crimson focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-crimson motion-reduce:transition-none"
+                className="inline-flex min-h-11 items-center gap-2 border-3 border-ink bg-ink px-4 text-caption font-extrabold text-paper uppercase shadow-caption transition-colors hover:bg-crimson hover:text-on-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-crimson motion-reduce:transition-none"
               >
                 {link.href.startsWith("https://github.com/") && (
                   <Icon name="github" className="size-5 shrink-0" />

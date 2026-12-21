@@ -1,7 +1,8 @@
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { Mesh, PlaneGeometry, ShaderMaterial } from "three";
 import { useMotionStore } from "@/store/motion-store";
+import { useThemeStore } from "@/store/theme-store";
 import { readInkColor } from "@/webgl/ink-color";
 import { fullscreenVertexShader } from "@/webgl/shaders/fullscreen";
 import { paperGrainFragmentShader } from "@/webgl/shaders/paper-grain";
@@ -17,6 +18,14 @@ export function PaperGrain() {
     }),
     [],
   );
+  const theme = useThemeStore((state) => state.theme);
+
+  useEffect(() => {
+    const material = meshReference.current?.material;
+    if (material) {
+      updateUniform(material, "inkColor", readInkColor());
+    }
+  }, [theme]);
 
   useFrame((state) => {
     const material = meshReference.current?.material;

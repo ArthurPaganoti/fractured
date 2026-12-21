@@ -3,7 +3,7 @@ import { joinClassNames } from "@/lib/join-class-names";
 
 const toneClassNames = {
   paper: "bg-paper text-ink",
-  crimson: "bg-crimson text-paper",
+  crimson: "bg-crimson text-on-accent",
 } as const;
 
 export type CaptionTone = keyof typeof toneClassNames;

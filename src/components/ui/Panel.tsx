@@ -4,7 +4,7 @@ import { joinClassNames } from "@/lib/join-class-names";
 const toneClassNames = {
   paper: "bg-paper text-ink",
   ink: "bg-ink text-paper",
-  blood: "bg-blood text-paper",
+  blood: "bg-blood text-on-accent",
 } as const;
 
 export type PanelTone = keyof typeof toneClassNames;

@@ -24,7 +24,7 @@ export async function ProjectsSection() {
               <StackList label={`Tecnologias de ${project.title}`} stacks={project.stacks} />
               <Link
                 href={`/projects/${slug}`}
-                className="inline-flex min-h-11 items-center self-start border-3 border-ink bg-ink px-4 text-caption font-extrabold text-paper uppercase shadow-caption transition-colors hover:bg-crimson focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-crimson motion-reduce:transition-none"
+                className="inline-flex min-h-11 items-center self-start border-3 border-ink bg-ink px-4 text-caption font-extrabold text-paper uppercase shadow-caption transition-colors hover:bg-crimson hover:text-on-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-crimson motion-reduce:transition-none"
               >
                 Ver projeto <span className="sr-only">{project.title}</span>
               </Link>

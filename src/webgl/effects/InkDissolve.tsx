@@ -1,8 +1,9 @@
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { type Mesh, type PlaneGeometry, type ShaderMaterial, Vector2 } from "three";
 import { useSceneStore } from "@/store/scene-store";
-import { readInkColor } from "@/webgl/ink-color";
+import { useThemeStore } from "@/store/theme-store";
+import { readDissolveColor } from "@/webgl/ink-color";
 import { fullscreenVertexShader } from "@/webgl/shaders/fullscreen";
 import { inkDissolveFragmentShader } from "@/webgl/shaders/ink-dissolve";
 import { updateUniform } from "@/webgl/update-uniform";
@@ -11,12 +12,20 @@ export function InkDissolve() {
   const meshReference = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
   const uniforms = useMemo(
     () => ({
-      inkColor: { value: readInkColor() },
+      inkColor: { value: readDissolveColor() },
       dissolveProgress: { value: 0 },
       resolution: { value: new Vector2(1, 1) },
     }),
     [],
   );
+  const theme = useThemeStore((state) => state.theme);
+
+  useEffect(() => {
+    const material = meshReference.current?.material;
+    if (material) {
+      updateUniform(material, "inkColor", readDissolveColor());
+    }
+  }, [theme]);
 
   useFrame((state) => {
     const material = meshReference.current?.material;

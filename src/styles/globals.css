@@ -6,6 +6,8 @@
   --color-blood: #8b1e1e;
   --color-crimson: #c0221e;
   --color-ochre: #b5832a;
+  --color-on-accent: #f2f2f0;
+  --color-dissolve: #121212;
 
   --breakpoint-*: initial;
   --breakpoint-sm: 30rem;
@@ -52,6 +54,26 @@
   padding-right: max(var(--spacing-gutter), env(safe-area-inset-right));
   padding-bottom: max(var(--spacing-gutter), env(safe-area-inset-bottom));
   padding-left: max(var(--spacing-gutter), env(safe-area-inset-left));
+}
+
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: #161513;
+    --color-ink: #ecebe6;
+    --color-dissolve: #8b1e1e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-paper: #161513;
+  --color-ink: #ecebe6;
+  --color-dissolve: #8b1e1e;
+  color-scheme: dark;
 }
 
 html {
