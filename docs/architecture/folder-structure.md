@@ -6,7 +6,6 @@ fractured/
 │  └─ workflows/
 ├─ infra/
 │  ├─ commitlint/
-│  ├─ env/
 │  ├─ git-hooks/
 │  ├─ lighthouse/
 │  ├─ markdownlint/

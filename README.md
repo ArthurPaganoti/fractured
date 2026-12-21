@@ -1,5 +1,7 @@
 # Fractured
 
+> **[arthurpaganoti.dev.br](https://arthurpaganoti.dev.br)**
+>
 > Meu portfólio pessoal: a minha trajetória contada como uma história em quadrinhos em nanquim,
 > capítulo por capítulo, enquanto a página rola.
 
@@ -312,4 +314,5 @@ ultralargo de 3440 px. O mesmo pipeline roda nos hooks de Git e no GitHub Action
 | [Desempenho](docs/architecture/performance.md)                          | Metas e táticas                                |
 | [Testes](docs/architecture/testing.md)                                  | Estratégia por camada                          |
 | [Design system](docs/guides/design-system.md)                           | Tokens, tipografia e componentes               |
+| [Deploy](docs/guides/deployment.md)                                     | Vercel, domínio e SEO                          |
 | [Desenvolvimento](docs/guides/development.md)                           | Scripts, hooks e padrões de código e de commit |
