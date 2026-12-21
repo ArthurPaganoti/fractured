@@ -26,11 +26,14 @@ Cada capítulo declara seu intervalo de rolagem, sua timeline e o efeito WebGL d
 
 ## WebGL
 
-| Peça           | Papel                                     |
-| -------------- | ----------------------------------------- |
-| `Scene`        | Canvas único global                       |
-| `SceneManager` | Troca de efeito e atualização de uniforms |
-| `PaperGrain`   | Textura de papel                          |
-| `InkDissolve`  | Transição em tinta                        |
+| Peça           | Papel                                                              |
+| -------------- | ------------------------------------------------------------------ |
+| `SceneLoader`  | Baixa a cena na primeira interação, quando o navegador fica ocioso |
+| `Scene`        | Canvas único fixo atrás do conteúdo                                |
+| `RenderLoop`   | Desenha pelo ticker do GSAP, só quando a rolagem ou a cena muda    |
+| `SceneManager` | Troca de efeito e atualização de uniforms                          |
+| `PaperGrain`   | Grão e fibras de papel que acompanham a rolagem                    |
+| `InkDissolve`  | Transição em tinta, controlada pelo uniform `dissolveProgress`     |
+| `FrameMonitor` | Média dos últimos 60 quadros para subir ou baixar a qualidade      |
 
-O WebGL é carregado sob demanda e só no nível `full`. Veja [acessibilidade e movimento](accessibility-motion.md) e [renderização eficiente](rendering.md).
+O WebGL só existe no nível `full`. Se a qualidade cair até desligar a cena, o site passa para o nível `lite`. Veja [acessibilidade e movimento](accessibility-motion.md) e [renderização eficiente](rendering.md).
