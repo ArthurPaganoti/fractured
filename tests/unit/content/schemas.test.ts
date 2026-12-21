@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { experienceSchema, profileSchema, projectSchema, stackSchema } from "@/lib/content/schemas";
+import {
+  chapterSchema,
+  experienceSchema,
+  profileSchema,
+  projectSchema,
+  stackSchema,
+} from "@/lib/content/schemas";
 
 const validProject = {
   title: "Projeto",
@@ -131,6 +137,29 @@ describe("profileSchema", () => {
         ...validProfile,
         contact: { ...validProfile.contact, email: "nome" },
       }).success,
+    ).toBe(false);
+  });
+});
+
+describe("chapterSchema", () => {
+  const validChapter = {
+    title: "Origem",
+    place: "IF Goiano",
+    period: "2022",
+    order: 1,
+    scene: "origin",
+    captions: ["Começa o bacharelado."],
+  };
+
+  it("accepts a complete chapter", () => {
+    expect(chapterSchema.safeParse(validChapter).success).toBe(true);
+  });
+
+  it("rejects unknown scenes and more than three captions", () => {
+    expect(chapterSchema.safeParse({ ...validChapter, scene: "castle" }).success).toBe(false);
+    expect(
+      chapterSchema.safeParse({ ...validChapter, captions: ["um", "dois", "três", "quatro"] })
+        .success,
     ).toBe(false);
   });
 });

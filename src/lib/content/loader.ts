@@ -4,11 +4,13 @@ import type { MDXContent } from "mdx/types";
 import { cacheLife } from "next/cache";
 import type { z } from "zod";
 import {
+  chapterSchema,
   experienceSchema,
   profileSchema,
   projectSchema,
   slugPattern,
   stackSchema,
+  type ChapterMetadata,
   type ExperienceMetadata,
   type ProfileMetadata,
   type ProjectMetadata,
@@ -28,7 +30,7 @@ type MdxModule = {
 
 const contentDirectory = path.join(process.cwd(), "src/content");
 
-export const collections = ["projects", "stacks", "experiences"] as const;
+export const collections = ["projects", "stacks", "experiences", "chapters"] as const;
 
 export type Collection = (typeof collections)[number];
 
@@ -122,6 +124,11 @@ export async function getExperiences(): Promise<ContentEntry<ExperienceMetadata>
   return experiences.toSorted((first, second) =>
     recencyKey(second.metadata).localeCompare(recencyKey(first.metadata)),
   );
+}
+
+export async function getChapters(): Promise<ContentEntry<ChapterMetadata>[]> {
+  const chapters = await loadCollection("chapters", chapterSchema);
+  return chapters.toSorted((first, second) => first.metadata.order - second.metadata.order);
 }
 
 export async function getProfile(): Promise<ContentEntry<ProfileMetadata>> {

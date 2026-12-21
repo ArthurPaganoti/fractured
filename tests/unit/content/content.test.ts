@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { getIcon } from "@/icons/registry";
 import {
+  getChapters,
   getExperiences,
   getProfile,
   getProject,
@@ -68,6 +69,12 @@ describe("content", () => {
   it("keeps only the agreed contact channels in the profile", async () => {
     const { metadata: profile } = await getProfile();
     expect(Object.keys(profile.contact).toSorted()).toEqual(["email", "github", "linkedin"]);
+  });
+
+  it("tells the story chapters in chronological order with unique scenes", async () => {
+    const chapters = await getChapters();
+    expect(chapters.map((chapter) => chapter.metadata.order)).toEqual([1, 2, 3, 4, 5]);
+    expect(new Set(chapters.map((chapter) => chapter.metadata.scene)).size).toBe(chapters.length);
   });
 
   it("lists only mdx files as slugs", async () => {

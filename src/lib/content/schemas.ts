@@ -60,6 +60,17 @@ export const experienceSchema = z
     { message: "positions must be listed from newest to oldest", path: ["positions"] },
   );
 
+export const sceneNames = ["origin", "signal", "server", "shield", "stream"] as const;
+
+export const chapterSchema = z.strictObject({
+  title: z.string().min(1),
+  place: z.string().min(1),
+  period: z.string().min(1),
+  order: z.number().int().positive(),
+  scene: z.enum(sceneNames),
+  captions: z.array(z.string().min(1).max(120)).min(1).max(3),
+});
+
 export const profileSchema = z.strictObject({
   name: z.string().min(1),
   headline: z.string().min(1),
@@ -90,3 +101,5 @@ export type ExperienceMetadata = z.infer<typeof experienceSchema>;
 export type PositionMetadata = z.infer<typeof positionSchema>;
 export type WorkMode = (typeof workModes)[number];
 export type ProfileMetadata = z.infer<typeof profileSchema>;
+export type ChapterMetadata = z.infer<typeof chapterSchema>;
+export type SceneName = (typeof sceneNames)[number];
