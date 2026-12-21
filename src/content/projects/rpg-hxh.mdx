@@ -1,0 +1,39 @@
+export const metadata = {
+  title: "RPG HxH",
+  slug: "rpg-hxh",
+  summary:
+    "Plataforma open source de RPG de mesa com temática Hunter x Hunter, baseada no sistema Hunter Legacy, com backend em Spring Boot e frontend em React.",
+  stacks: [
+    "java",
+    "spring-boot",
+    "postgresql",
+    "valkey",
+    "flyway",
+    "minio",
+    "react",
+    "typescript",
+    "tailwind-css",
+  ],
+  links: [
+    { label: "Backend", href: "https://github.com/ArthurPaganoti/rpg-hxh" },
+    { label: "Frontend", href: "https://github.com/ArthurPaganoti/rpg-hxh-web" },
+  ],
+  date: "2026-03",
+  order: 3,
+};
+
+## Backend
+
+API em Java 21 e Spring Boot 4 organizada em **Functional Slices**: cada funcionalidade é uma fatia vertical, e a arquitetura é modular para se adaptar a outros sistemas de RPG.
+
+- Autenticação com Spring Security e JWT, com sessões e rate limiting no Valkey;
+- PostgreSQL com migrações Flyway e arquivos de ficha no MinIO;
+- Documentação com OpenAPI e decisões registradas em ADRs.
+
+## Frontend
+
+Interface em React 19 e TypeScript strict com Vite, Tailwind CSS 4, TanStack Query e React Router 7, organizada em **Feature Slices** que espelham o backend.
+
+- Login e registro com erros de validação por campo vindos da API;
+- Salas com criação, lista de membros e convite;
+- Tema claro e escuro com persistência.

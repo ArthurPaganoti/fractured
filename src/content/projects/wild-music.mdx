@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "Wild Music",
+  slug: "wild-music",
+  summary:
+    "Aplicação full-stack de gerenciamento de músicas com integração ao YouTube, playlists colaborativas e curtidas.",
+  stacks: ["java", "spring-boot", "postgresql", "redis", "flyway", "react", "typescript"],
+  links: [{ label: "Repositório", href: "https://github.com/ArthurPaganoti/WildMusic" }],
+  date: "2025-10",
+  order: 4,
+};
+
+## Funcionalidades
+
+- Músicas com capa, busca por letra, prévia de 30 segundos e vídeo buscado automaticamente na API do YouTube;
+- Playlists públicas ou privadas com colaboradores por convite;
+- Perfil com avatar, troca de senha e redefinição por e-mail.
+
+## Backend
+
+Java 17 e Spring Boot 3.5 com Spring Security, Spring Data JPA, PostgreSQL e Flyway.
+
+- Autenticação JWT e senhas com BCrypt;
+- Rate limiting em dois níveis;
+- Cache Redis para músicas e curtidas, paginação e inserções em lote.
+
+## Frontend
+
+React 18 com TypeScript.

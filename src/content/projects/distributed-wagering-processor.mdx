@@ -1,0 +1,33 @@
+export const metadata = {
+  title: "Distributed Wagering Processor",
+  slug: "distributed-wagering-processor",
+  summary:
+    "Serviço que processa apostas de vários provedores sem perder dinheiro, sem cobrar duas vezes e sem saldo negativo, mesmo com várias instâncias rodando ao mesmo tempo.",
+  stacks: ["typescript", "nestjs", "postgresql", "amazon-sqs", "docker"],
+  links: [
+    {
+      label: "Repositório",
+      href: "https://github.com/ArthurPaganoti/distributed-wagering-processor",
+    },
+  ],
+  date: "2026-11",
+  order: 1,
+};
+
+## O problema
+
+Os provedores de jogos mandam cada operação de uma rodada: aposta, ganho, perda, reembolso ou o desfazimento de uma operação anterior. O serviço aplica cada uma na carteira do jogador e guarda o histórico de tudo.
+
+## O que ele garante
+
+- **Idempotência:** o mesmo pedido pode chegar mais de uma vez e devolve sempre o mesmo resultado, sem mexer no saldo de novo;
+- **Concorrência por carteira:** duas apostas simultâneas na mesma carteira, em instâncias diferentes, nunca deixam o saldo negativo;
+- **Operações fora de ordem:** um ganho que chega antes da aposta fica guardado e é aplicado quando a aposta chegar;
+- **Ledger imutável:** cada mudança de saldo vira um lançamento que nunca muda, e o saldo sempre bate com a soma do ledger;
+- **Outbox e inbox:** cada resultado vira um evento numa fila FIFO do SQS, publicado só se a operação foi gravada de verdade.
+
+As operações entram por HTTP e por fila, e os dois caminhos usam exatamente a mesma regra, numa única transação do PostgreSQL.
+
+## Stack
+
+TypeScript com NestJS e MikroORM, PostgreSQL, Amazon SQS FIFO, métricas com Prometheus e Docker para rodar várias instâncias.

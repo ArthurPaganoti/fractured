@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "ajazz-linux",
+  slug: "ajazz-linux",
+  summary:
+    "Configurador não oficial em Rust para teclados e mouses AJAZZ no Linux, criado porque o software oficial só existe para Windows.",
+  stacks: ["rust", "linux"],
+  links: [{ label: "Repositório", href: "https://github.com/ArthurPaganoti/ajazz-linux" }],
+  date: "2026-11",
+  order: 2,
+};
+
+## O problema
+
+Meu teclado AJAZZ não tinha suporte no Linux: iluminação, teclas magnéticas e remapeamento só podiam ser configurados pelo software oficial do Windows. Então comecei a escrever o meu.
+
+## O que já funciona
+
+- Detecção automática dos dispositivos suportados, com modelo, firmware, bateria e estado da conexão sem fio;
+- Todos os efeitos de luz pelo cabo, com cor, brilho, velocidade e direção;
+- Teclas magnéticas por tecla: ponto de acionamento, soltura, rapid trigger e zona morta;
+- Remapeamento das teclas da camada principal;
+- Pacote `.deb` com regra udev para usar sem `sudo`.
+
+## Como funciona
+
+O programa fala direto com o hardware pelos arquivos `hidraw`, enumera as interfaces pelo `sysfs` e identifica a interface de configuração pelo report descriptor. Cada família de protocolo é um módulo separado, e os dispositivos suportados ficam num banco em TOML, então um modelo novo entra sem mexer no código.
+
+O projeto é um workspace Rust com uma biblioteca de protocolo, a linha de comando e a interface gráfica em desenvolvimento. Os próximos passos são macros, configuração pelo receptor 2.4G e um agente como serviço do systemd.
