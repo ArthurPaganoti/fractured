@@ -15,7 +15,8 @@ fractured/
 │  ├─ architecture/
 │  │  └─ diagrams/
 │  ├─ adr/
-│  └─ guides/
+│  ├─ guides/
+│  └─ screenshots/
 ├─ public/
 │  ├─ fonts/
 │  ├─ images/
@@ -82,6 +83,7 @@ A raiz guarda só o que as ferramentas exigem ali:
 
 | Arquivo             | Motivo                                           |
 | ------------------- | ------------------------------------------------ |
+| `README.md`         | Apresentação do repositório no GitHub            |
 | `package.json`      | Dependências, scripts, Prettier e lint-staged    |
 | `pnpm-lock.yaml`    | Versões travadas das dependências                |
 | `tsconfig.json`     | Lido pelo Next.js, pelo editor e pelo TypeScript |

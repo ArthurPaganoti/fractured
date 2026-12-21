@@ -5,7 +5,8 @@ docs/
 ├─ architecture/
 │  └─ diagrams/
 ├─ adr/
-└─ guides/
+├─ guides/
+└─ screenshots/
 ```
 
 | Pasta                   | Conteúdo                                                        |
@@ -14,6 +15,7 @@ docs/
 | `architecture/diagrams` | Diagramas em Mermaid                                            |
 | `adr`                   | Uma decisão de arquitetura por arquivo                          |
 | `guides`                | Design system, conteúdo, testes, desempenho e deploy na prática |
+| `screenshots`           | Prints do site no computador e no celular, usados no README     |
 
 ## ADRs
 
