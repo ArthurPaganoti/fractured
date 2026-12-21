@@ -12,7 +12,14 @@ test.describe("home page", () => {
     await page.goto("/");
 
     const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
-    expect(headings).toEqual(["Experiência", "Projetos", "Stacks", "Formação", "Contato"]);
+    expect(headings).toEqual([
+      "História",
+      "Experiência",
+      "Projetos",
+      "Stacks",
+      "Formação",
+      "Contato",
+    ]);
   });
 
   test("navigates to each section from the menu", async ({ page }) => {
@@ -20,6 +27,7 @@ test.describe("home page", () => {
     const navigation = page.getByRole("navigation", { name: "Principal" });
 
     for (const [label, id] of [
+      ["História", "story"],
       ["Experiência", "experience"],
       ["Projetos", "projects"],
       ["Stacks", "stack"],
