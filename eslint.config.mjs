@@ -47,6 +47,9 @@ export default defineConfig([
         "error",
         {
           checkFilenames: false,
+          allowList: {
+            generateStaticParams: true,
+          },
         },
       ],
       "unicorn/filename-case": [

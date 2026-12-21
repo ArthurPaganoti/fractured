@@ -4,3 +4,7 @@ config:
 ignores:
   - "node_modules/**"
   - ".next/**"
+  - ".lighthouseci/**"
+  - "coverage/**"
+  - "playwright-report/**"
+  - "test-results/**"
