@@ -1,0 +1,87 @@
+{
+  "name": "fractured",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "lint:markdown": "markdownlint-cli2 --config infra/markdownlint/.markdownlint-cli2.yaml \"**/*.md\"",
+    "format": "prettier --write . '!pnpm-lock.yaml'",
+    "format:check": "prettier --check . '!pnpm-lock.yaml'",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config tests/vitest.config.ts",
+    "test:watch": "vitest --config tests/vitest.config.ts",
+    "test:e2e": "playwright test --config tests/playwright.config.ts",
+    "test:performance": "pnpm test:performance:mobile && pnpm test:performance:desktop",
+    "test:performance:mobile": "lhci autorun --config=infra/lighthouse/mobile.json",
+    "test:performance:desktop": "lhci autorun --config=infra/lighthouse/desktop.json",
+    "verify": "pnpm lint && pnpm lint:markdown && pnpm format:check && pnpm typecheck && pnpm test",
+    "prepare": "husky infra/git-hooks"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "markdownlint-cli2": "^0.25.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.1.2"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "proseWrap": "preserve",
+    "plugins": [
+      "prettier-plugin-tailwindcss"
+    ],
+    "tailwindStylesheet": "./src/styles/globals.css"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.md": [
+      "markdownlint-cli2 --config infra/markdownlint/.markdownlint-cli2.yaml --fix",
+      "prettier --write"
+    ],
+    "!(pnpm-lock).{json,css,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2f2f0;
+  --color-ink: #121212;
+  --color-blood: #8b1e1e;
+  --color-crimson: #c0221e;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
