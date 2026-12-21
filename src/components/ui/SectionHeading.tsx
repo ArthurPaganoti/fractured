@@ -8,7 +8,7 @@ type SectionHeadingProperties = {
 
 export function SectionHeading({ id, title, caption }: SectionHeadingProperties) {
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div data-animate="text" className="flex flex-col items-start gap-3">
       <Caption tone="crimson">{caption}</Caption>
       <h2 id={id} className="font-display text-heading uppercase">
         {title}

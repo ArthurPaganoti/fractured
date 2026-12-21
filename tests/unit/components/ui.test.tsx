@@ -1,11 +1,13 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
 import { Caption } from "@/components/ui/Caption";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Navigation } from "@/components/ui/Navigation";
 import { Panel } from "@/components/ui/Panel";
 import { PanelTitle } from "@/components/ui/PanelTitle";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StackList } from "@/components/ui/StackList";
+import { useMotionStore } from "@/store/motion-store";
 
 describe("Panel", () => {
   it("renders a labelled region with the chosen tone", () => {
@@ -64,5 +66,31 @@ describe("StackList", () => {
     render(<StackList label="Tecnologias" stacks={["java", "spring-boot"]} />);
     const list = screen.getByRole("list", { name: "Tecnologias" });
     expect(list.textContent).toBe("JavaSpring Boot");
+  });
+});
+
+describe("MotionToggle", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    useMotionStore.setState({ detectedQuality: "full", chosenQuality: undefined });
+  });
+
+  it("switches to the reduced level and back", () => {
+    render(<MotionToggle />);
+    const button = screen.getByRole("button", { name: "Menos movimento" });
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    expect(useMotionStore.getState().chosenQuality).toBe("reduced");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    expect(useMotionStore.getState().chosenQuality).toBeUndefined();
+  });
+
+  it("brings light motion back when the system asks for less motion", () => {
+    useMotionStore.setState({ detectedQuality: "reduced" });
+    render(<MotionToggle />);
+    fireEvent.click(screen.getByRole("button", { name: "Menos movimento" }));
+    expect(useMotionStore.getState().chosenQuality).toBe("lite");
   });
 });

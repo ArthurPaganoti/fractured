@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Federo } from "next/font/google";
+import { MotionProvider } from "@/animation/MotionProvider";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Navigation } from "@/components/ui/Navigation";
 import "@/styles/globals.css";
 
@@ -42,10 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="mx-auto flex min-h-dvh w-full max-w-page flex-col gap-gutter safe-gutter">
-        <header className="flex justify-end">
+        <header className="flex flex-wrap items-start justify-end gap-4">
           <Navigation label="Principal" items={navigationItems} />
+          <MotionToggle />
         </header>
         {children}
+        <MotionProvider />
       </body>
     </html>
   );

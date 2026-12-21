@@ -16,6 +16,7 @@ type PanelProperties = ComponentPropsWithoutRef<"section"> & {
 export function Panel({ tone = "paper", className, children, ...properties }: PanelProperties) {
   return (
     <section
+      data-animate="panel"
       className={joinClassNames(
         "@container border-4 border-ink shadow-panel",
         toneClassNames[tone],
