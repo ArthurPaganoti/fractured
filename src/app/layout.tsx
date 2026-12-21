@@ -17,13 +17,16 @@ const archivo = Archivo({
 });
 
 const navigationItems = [
-  { label: "GitHub", href: "https://github.com/ArthurPaganoti" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/arthur-paganoti/" },
+  { label: "Experiência", href: "/#experience" },
+  { label: "Projetos", href: "/#projects" },
+  { label: "Stacks", href: "/#stack" },
+  { label: "Contato", href: "/#contact" },
 ];
 
 export const metadata: Metadata = {
-  title: "Fractured",
-  description: "Portfólio de desenvolvimento",
+  title: "Arthur Paganoti · Fractured",
+  description:
+    "Portfólio de Arthur Paganoti, desenvolvedor backend com Java, Spring Boot e microsserviços.",
 };
 
 export const viewport: Viewport = {
@@ -33,7 +36,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${federo.variable} ${archivo.variable} antialiased`}>
+    <html
+      lang="pt-BR"
+      className={`${federo.variable} ${archivo.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <body className="mx-auto flex min-h-dvh w-full max-w-page flex-col gap-gutter safe-gutter">
         <header className="flex justify-end">
           <Navigation label="Principal" items={navigationItems} />
