@@ -13,6 +13,10 @@ O `MotionManager` detecta o nível ao iniciar e grava no store. O botão "Menos 
 
 Quando o `FrameMonitor` desliga a cena por queda contínua de FPS, o nível detectado vira `lite`.
 
+## Tema
+
+O site segue o tema claro ou escuro do sistema, mesmo sem JavaScript. O botão com o sol e a lua, no topo à direita, troca o tema; a escolha fica salva no navegador e é aplicada antes da primeira pintura, sem piscar. No tema escuro, papel e nanquim trocam de lugar, a tinta entre capítulos fica vermelha e, com menos movimento, o ícone troca sem animação.
+
 ## Regras
 
 - Botão visível de menos movimento.

@@ -56,6 +56,7 @@ fractured/
    ├─ lib/
    │  └─ content/
    ├─ store/
+   ├─ theme/
    ├─ styles/
    └─ mdx-components.tsx
 ```
@@ -71,6 +72,7 @@ fractured/
 | `src/content`            | Perfil, capítulos, experiências, projetos e stacks em MDX |
 | `src/lib`                | Utilitários e leitura de conteúdo                         |
 | `src/store`              | Estado global                                             |
+| `src/theme`              | Tema claro e escuro                                       |
 | `src/styles`             | Estilos globais, tokens e faixas de tela                  |
 | `src/mdx-components.tsx` | Estilos dos elementos do MDX, exigido pelo `@next/mdx`    |
 | `infra`                  | Ambientes, hooks, regras de commit, orçamentos e scripts  |

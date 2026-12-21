@@ -4,13 +4,15 @@ Os tokens ficam em `src/styles/globals.css`, no bloco `@theme`, e viram classes 
 
 ## Cores
 
-| Token     | Valor     | Uso                           |
-| --------- | --------- | ----------------------------- |
-| `paper`   | `#f2f2f0` | Fundo de papel                |
-| `ink`     | `#121212` | Texto, traços e bordas        |
-| `blood`   | `#8b1e1e` | Quadros de destaque           |
-| `crimson` | `#c0221e` | Acentos, legendas e foco      |
-| `ochre`   | `#b5832a` | Detalhes de papel envelhecido |
+| Token       | Claro     | Escuro    | Uso                                 |
+| ----------- | --------- | --------- | ----------------------------------- |
+| `paper`     | `#f2f2f0` | `#161513` | Fundo de papel                      |
+| `ink`       | `#121212` | `#ecebe6` | Texto, traços e bordas              |
+| `blood`     | `#8b1e1e` | `#8b1e1e` | Quadros de destaque                 |
+| `crimson`   | `#c0221e` | `#c0221e` | Acentos, legendas e foco            |
+| `ochre`     | `#b5832a` | `#b5832a` | Detalhes de papel envelhecido       |
+| `on-accent` | `#f2f2f0` | `#f2f2f0` | Texto sobre `crimson` e `blood`     |
+| `dissolve`  | `#121212` | `#8b1e1e` | Cor da tinta que cobre os capítulos |
 
 ## Fontes
 

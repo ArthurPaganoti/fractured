@@ -18,6 +18,7 @@ O que guiou o projeto:
   shaders WebGL. Não há nenhuma imagem pesada na página.
 - **Rápido em qualquer aparelho.** O WebGL e as animações só carregam depois da primeira interação,
   e a qualidade cai sozinha se o aparelho não acompanhar.
+- **Claro ou escuro.** O tema segue o sistema, e um botão com sol e lua troca e guarda a escolha.
 - **Ninguém fica de fora.** Sem JavaScript, o conteúdo inteiro aparece. Quem pede menos movimento
   recebe só fades curtos, e tudo funciona com teclado e leitor de tela.
 - **Conteúdo separado do código.** Um novo projeto, experiência ou capítulo é um novo arquivo MDX.
@@ -55,6 +56,18 @@ O que guiou o projeto:
 | Experiência                                                        | Projetos                                                      | Stacks                                                   | Projeto                                                               |
 | ------------------------------------------------------------------ | ------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
 | ![Experiência no celular](docs/screenshots/mobile/experience.webp) | ![Projetos no celular](docs/screenshots/mobile/projects.webp) | ![Stacks no celular](docs/screenshots/mobile/stack.webp) | ![Página de projeto no celular](docs/screenshots/mobile/project.webp) |
+
+### Tema escuro
+
+O site segue o tema do sistema, e o botão com o sol e a lua troca na hora.
+
+| Abertura                                                            | História                                                                    | Tinta                                                                    |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Abertura no tema escuro](docs/screenshots/desktop/dark-hero.webp) | ![Capítulo Origem no tema escuro](docs/screenshots/desktop/dark-story.webp) | ![Tinta vermelha no tema escuro](docs/screenshots/desktop/dark-ink.webp) |
+
+| Abertura                                                                      | História                                                                       | Tinta                                                                     | Projetos                                                                          |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| ![Abertura no celular no tema escuro](docs/screenshots/mobile/dark-hero.webp) | ![História no celular no tema escuro](docs/screenshots/mobile/dark-story.webp) | ![Tinta no celular no tema escuro](docs/screenshots/mobile/dark-ink.webp) | ![Projetos no celular no tema escuro](docs/screenshots/mobile/dark-projects.webp) |
 
 ## Diagramas
 
