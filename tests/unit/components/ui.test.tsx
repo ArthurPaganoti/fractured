@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import { Caption } from "@/components/ui/Caption";
 import { Navigation } from "@/components/ui/Navigation";
 import { Panel } from "@/components/ui/Panel";
+import { PanelTitle } from "@/components/ui/PanelTitle";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StackList } from "@/components/ui/StackList";
 
 describe("Panel", () => {
   it("renders a labelled region with the chosen tone", () => {
@@ -34,5 +37,32 @@ describe("Navigation", () => {
     expect(navigation).toBeDefined();
     expect(screen.getAllByRole("link")).toHaveLength(2);
     expect(screen.getByRole("link", { name: "Projetos" }).getAttribute("href")).toBe("#projetos");
+  });
+});
+
+describe("PanelTitle", () => {
+  it("sizes the title by its longest word", () => {
+    render(<PanelTitle id="title">Distributed Wagering Processor</PanelTitle>);
+    const heading = screen.getByRole("heading", {
+      level: 1,
+      name: "Distributed Wagering Processor",
+    });
+    expect(heading.style.getPropertyValue("--title-letters")).toBe("11");
+  });
+});
+
+describe("SectionHeading", () => {
+  it("renders the caption and a second level heading with the anchor id", () => {
+    render(<SectionHeading id="projects" title="Projetos" caption="Em destaque" />);
+    expect(screen.getByRole("heading", { level: 2, name: "Projetos" }).id).toBe("projects");
+    expect(screen.getByText("Em destaque")).toBeDefined();
+  });
+});
+
+describe("StackList", () => {
+  it("lists every stack by its registered title", () => {
+    render(<StackList label="Tecnologias" stacks={["java", "spring-boot"]} />);
+    const list = screen.getByRole("list", { name: "Tecnologias" });
+    expect(list.textContent).toBe("JavaSpring Boot");
   });
 });

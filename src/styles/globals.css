@@ -29,7 +29,7 @@
   --text-heading--line-height: 1;
   --text-display: clamp(3rem, 1.5rem + 7vw, 9rem);
   --text-display--line-height: 0.9;
-  --text-panel-title: clamp(2rem, 16cqi, 9rem);
+  --text-panel-title: clamp(1.75rem, calc(100cqi / (var(--title-letters, 9) * 0.7)), 9rem);
   --text-panel-title--line-height: 0.9;
 
   --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);

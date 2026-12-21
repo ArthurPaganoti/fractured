@@ -16,7 +16,7 @@ export function Caption({ tone = "paper", className, children, ...properties }: 
   return (
     <p
       className={joinClassNames(
-        "inline-block max-w-reading border-3 border-ink px-4 py-2 text-caption font-extrabold uppercase shadow-caption",
+        "inline-block max-w-reading self-start border-3 border-ink px-4 py-2 text-caption font-extrabold uppercase shadow-caption",
         toneClassNames[tone],
         className,
       )}
