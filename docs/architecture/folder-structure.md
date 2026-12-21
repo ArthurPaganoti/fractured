@@ -1,12 +1,15 @@
 # Estrutura de pastas
 
-```
+```text
 fractured/
 ├─ .github/
 │  └─ workflows/
 ├─ infra/
+│  ├─ commitlint/
 │  ├─ env/
+│  ├─ git-hooks/
 │  ├─ lighthouse/
+│  ├─ markdownlint/
 │  └─ scripts/
 ├─ docs/
 │  ├─ architecture/
@@ -19,6 +22,7 @@ fractured/
 │  ├─ textures/
 │  └─ audio/
 ├─ tests/
+│  ├─ unit/
 │  ├─ e2e/
 │  ├─ visual/
 │  └─ fixtures/
@@ -47,20 +51,33 @@ fractured/
    └─ styles/
 ```
 
-| Pasta | Responsabilidade |
-|---|---|
-| `src/app` | Rotas e layouts |
-| `src/features` | Seções independentes do site |
-| `src/components/ui` | Componentes visuais reutilizáveis |
-| `src/icons` | Biblioteca de ícones |
-| `src/animation` | Rolagem e presets de animação |
-| `src/webgl` | Canvas, efeitos e shaders |
-| `src/content` | Textos, projetos e stacks em MDX |
-| `src/lib` | Utilitários e leitura de conteúdo |
-| `src/store` | Estado global |
-| `src/styles` | Estilos globais, tokens e faixas de tela |
-| `infra` | Ambientes, orçamentos e scripts |
-| `tests` | Testes de ponta a ponta e visuais |
-| `docs` | Documentação |
+| Pasta               | Responsabilidade                                         |
+| ------------------- | -------------------------------------------------------- |
+| `src/app`           | Rotas e layouts                                          |
+| `src/features`      | Seções independentes do site                             |
+| `src/components/ui` | Componentes visuais reutilizáveis                        |
+| `src/icons`         | Biblioteca de ícones                                     |
+| `src/animation`     | Rolagem e presets de animação                            |
+| `src/webgl`         | Canvas, efeitos e shaders                                |
+| `src/content`       | Textos, projetos e stacks em MDX                         |
+| `src/lib`           | Utilitários e leitura de conteúdo                        |
+| `src/store`         | Estado global                                            |
+| `src/styles`        | Estilos globais, tokens e faixas de tela                 |
+| `infra`             | Ambientes, hooks, regras de commit, orçamentos e scripts |
+| `tests`             | Todos os testes e suas configurações                     |
+| `docs`              | Documentação                                             |
 
-Arquivos que as ferramentas exigem na raiz, como `.github/`, `vercel.json` e configs, ficam na raiz.
+## Raiz
+
+A raiz guarda só o que as ferramentas exigem ali:
+
+| Arquivo             | Motivo                                           |
+| ------------------- | ------------------------------------------------ |
+| `package.json`      | Dependências, scripts, Prettier e lint-staged    |
+| `pnpm-lock.yaml`    | Versões travadas das dependências                |
+| `tsconfig.json`     | Lido pelo Next.js, pelo editor e pelo TypeScript |
+| `next.config.ts`    | Lido pelo Next.js                                |
+| `eslint.config.mjs` | Lido pelo ESLint e pelo editor                   |
+| `.github/`          | Lido pelo GitHub Actions                         |
+
+As demais configurações ficam em `tests` e em `infra`.
